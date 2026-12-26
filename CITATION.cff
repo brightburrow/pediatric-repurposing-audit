@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Pediatric Rare-Cancer Drug Repurposing Audit: Public-Screen Artifact Forensics and Target-First Identification of Teriflunomide/Leflunomide (DHODH) in Pediatric ALK+ Anaplastic Large Cell Lymphoma"
+message: "If you use this audit pipeline, artifact forensics benchmark, or translational dossier, please cite this repository."
+type: software
+authors:
+  - name: "BrightBurrow Labs"
+    email: "research@brightburrowlabs.com"
+    website: "https://brightburrowlabs.com"
+version: 1.0.0
+doi: "10.5281/zenodo.25668922"
+date-released: "2026-12-26"
+license: MIT
+repository-code: "https://github.com/brightburrow/pediatric-repurposing-audit"
+url: "https://brightburrowlabs.com"
+keywords:
+  - drug-repurposing
+  - pediatric-oncology
+  - anaplastic-large-cell-lymphoma
+  - dhodh
+  - teriflunomide
+  - leflunomide
+  - depmap
+  - gdsc2
+  - drugcomb
+  - chembl
+  - clinical-pharmacology

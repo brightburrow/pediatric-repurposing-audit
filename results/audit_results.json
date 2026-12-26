@@ -1,0 +1,1288 @@
+{
+  "project": "BrightBurrow Labs \u2014 Pediatric Rare-Cancer Repurposing Audit & DHODH/ALK+ ALCL Discovery",
+  "part1_artifact_forensics": {
+    "upstream_screen_funnel_ledger": {
+      "description": "Audited upstream screen totals prior to compact data/ slice extraction (documented transparently separately from locally recomputed slice stats).",
+      "screens": [
+        {
+          "id": "depmap_prism_monotherapy",
+          "label": "DepMap/PRISM\nMonotherapy\n(6 ped cohorts)",
+          "upstream_scale": "1,126 clean CRISPR lines; 882 PRISM lines x 6,790 compounds",
+          "pre_qc_hits": 24,
+          "after_gate2_offpatent_nonpt": 5,
+          "pass_all_4_gates": 0
+        },
+        {
+          "id": "ncats_mipe_dipg_chordoma",
+          "label": "NCATS MIPE\nDIPG + Chordoma\n(25,678 wells)",
+          "upstream_scale": "9 DIPG assays (20,048 wells, 6 models) + 2 Chordoma assays (5,630 wells, U-CH1/U-CH2); 2,810 unique CIDs",
+          "pre_qc_hits": 10,
+          "after_gate2_offpatent_nonpt": 1,
+          "pass_all_4_gates": 0
+        },
+        {
+          "id": "drugcomb_v15_combos",
+          "label": "DrugComb v1.5\nPediatric Combos\n(36k ped / 740k)",
+          "upstream_scale": "739,964 total 2-drug combo matrices across 288 cell lines (35,965 across 7 pediatric/YA cohorts)",
+          "pre_qc_hits": 222,
+          "after_gate2_offpatent_nonpt": 20,
+          "pass_all_4_gates": 0
+        },
+        {
+          "id": "chembl35_target_first",
+          "label": "ChEMBL 35\nTarget-First\n(15 cohorts, 396g)",
+          "upstream_scale": "396 selective pediatric Gate 1 + published CRISPR genes x 3,475 Phase-4 small molecules (3,096 direct binding rows)",
+          "pre_qc_hits": 68,
+          "after_gate2_offpatent_nonpt": 6,
+          "pass_all_4_gates": 1
+        }
+      ],
+      "dhodh_panel_entry_provenance": {
+        "ped_b_all_gate1_q_adj": 0.0099,
+        "basis": "DHODH passed strict confounding-adjusted Gate 1 BH-FDR in the upstream pediatric B-ALL cohort (q_adj = 0.0099) and published pediatric DHODH screens, entering the 396-gene ChEMBL 35 target panel alongside Gate-1-significant ALK+ ALCL UMPS (q_adj = 0.0303)."
+      },
+      "rejected_failure_mode_counts": {
+        "on_patent_0_andas_in_combo_and_chembl": 125,
+        "unreachable_gt_2x_cmaxu": 14,
+        "prior_clinical_or_preclinical_art": 7,
+        "chembl_unit_or_pains_bug": 2
+      }
+    },
+    "artifact1_mipe4_vs_mipe5_drift": {
+      "mipe4_active_n": 3,
+      "mipe4_cytotoxic_n": 4,
+      "mipe4_total_n": 4,
+      "mipe4_ac50_uM": [
+        0.083328,
+        0.117704,
+        0.468587,
+        1.177038
+      ],
+      "mipe5_active_n": 0,
+      "mipe5_cytotoxic_n": 0,
+      "mipe5_total_n": 5
+    },
+    "artifact2_ncats_baseline_outliers": {
+      "corrupted_ncats_block_ids": [
+        451652,
+        465345,
+        462765
+      ],
+      "dipg25_everolimus_mebendazole_block451652_corrupted_baseline_pct": -38.4864047191979,
+      "dipg25_everolimus_mebendazole_block451652_spike_pct": 73.7778266483041,
+      "dipg25_everolimus_mebendazole_adjacent_row_0078_pct": 10.1267045649834,
+      "dipg25_everolimus_mebendazole_adjacent_row_0312_pct": 17.6818098257479,
+      "dipg25_lenalidomide_mebendazole_block465345_0uM_row_min_pct": -46.5980213204485,
+      "dipg25_lenalidomide_mebendazole_block465345_00_well_pct": -38.4589564538107,
+      "ewing_mefloquine_prazosin_block462765_corrupted_baseline_pct": -132.107034719198
+    },
+    "artifact3_almanac_batch_control_offset": {
+      "sr_actd_total_partners": 92,
+      "sr_actd_depressed_batch_n": 29,
+      "sr_actd_depressed_batch_ri": 12.543,
+      "sr_actd_depressed_batch_med_zip": 24.12081875896,
+      "sr_actd_other_batches_med_ri": 43.641,
+      "sr_actd_other_batches_med_zip": 0.402443002296185,
+      "sr_actd_batch_mwu_p_twosided": 2.8765966564057603e-12,
+      "sr_lenalidomide_actd_10nM_inh_across_100x_len": [
+        94.8117853001128,
+        91.9901249309181,
+        92.344955066391
+      ],
+      "letrozole_mtx_nci60_n_lines": 57,
+      "letrozole_mtx_nci60_pct_zip_gt_5": 64.91228070175438,
+      "letrozole_mtx_nci60_med_zip": 8.97633871478867,
+      "letrozole_mtx_ccrfcem_10nM_inh_across_100x_let": [
+        78.8296946116128,
+        67.2415117811684,
+        80.1803898432364
+      ],
+      "pptc2019_ped_tall_pdx_n": 19,
+      "pptc2019_ped_tall_cyp19a1_med_fpkm": 0.0596,
+      "pptc2019_ped_tall_cyp19a1_max_fpkm": 0.964
+    },
+    "artifact4_pgp_efflux_and_cmaxu": {
+      "tall_selective_total": 60,
+      "tall_pgp_artifact_n": 45,
+      "tall_pgp_artifact_pct": 75.0,
+      "alcl_selective_total": 19,
+      "alcl_pgp_artifact_n": 12,
+      "alcl_pgp_artifact_pct": 63.1578947368421,
+      "atra_actd_molt4_clin_dose_40nM_10nM_inh_pct": -3.84951257094756,
+      "atra_actd_molt4_supra_dose_4uM_10nM_inh_pct": 68.8711249309181,
+      "atra_supra_over_clin_dose_fold": 100.0,
+      "celecoxib_dauno_ccrfcem_clin_dose_100nM_inh_pct": 12.8724874290524,
+      "celecoxib_dauno_ccrfcem_supra_dose_10uM_inh_pct": 62.8361249309181,
+      "celecoxib_supra_over_clin_dose_fold": 100.0,
+      "pptc2019_ped_tall_ptgs2_med_fpkm": 0.0,
+      "pptc2019_ped_tall_ptgs2_max_fpkm": 0.2039
+    },
+    "artifact5_chembl35_unit_and_pains": {
+      "flagged_chembl_bug_doc_ids": [
+        "CHEMBL4417637",
+        "CHEMBL4017461"
+      ],
+      "naprt_chembl4417637_entries": [
+        {
+          "drug": "MEFENAMIC ACID",
+          "chembl_listed_ki_nM": 0.05,
+          "doc_id": "CHEMBL4417637"
+        },
+        {
+          "drug": "PHENYLBUTAZONE",
+          "chembl_listed_ki_nM": 0.1,
+          "doc_id": "CHEMBL4417637"
+        },
+        {
+          "drug": "INDOMETHACIN",
+          "chembl_listed_ki_nM": 0.15,
+          "doc_id": "CHEMBL4417637"
+        },
+        {
+          "drug": "SALICYLIC ACID",
+          "chembl_listed_ki_nM": 0.16,
+          "doc_id": "CHEMBL4417637"
+        },
+        {
+          "drug": "OXYPHENBUTAZONE ANHYDROUS",
+          "chembl_listed_ki_nM": 0.3,
+          "doc_id": "CHEMBL4417637"
+        },
+        {
+          "drug": "SULFINPYRAZONE",
+          "chembl_listed_ki_nM": 0.5,
+          "doc_id": "CHEMBL4417637"
+        },
+        {
+          "drug": "ASPIRIN",
+          "chembl_listed_ki_nM": 0.5,
+          "doc_id": "CHEMBL4417637"
+        },
+        {
+          "drug": "AMINOPYRINE",
+          "chembl_listed_ki_nM": 1.0,
+          "doc_id": "CHEMBL4417637"
+        },
+        {
+          "drug": "ACETANILIDE",
+          "chembl_listed_ki_nM": 1.0,
+          "doc_id": "CHEMBL4417637"
+        }
+      ],
+      "mdm2_apomorphine_chembl4017461_entries": [
+        {
+          "drug": "APOMORPHINE",
+          "ic50_nM": 195.0,
+          "assay_desc": "Inhibition of biotin-labelled D-p53 binding to D-MDM2 (25 to 109 residues) (unknown origin) by FAM labeled P4 peptide based fluorescence pol"
+        },
+        {
+          "drug": "APOMORPHINE",
+          "ic50_nM": 215.0,
+          "assay_desc": "Inhibition of biotin-labelled L-p53 binding to L-MDM2 (25 to 109 residues) (unknown origin) by FAM labeled P4 peptide based fluorescence pol"
+        }
+      ]
+    }
+  },
+  "part2_alk_alcl_dhodh": {
+    "gate1_alcl_n_clean_lines": 7,
+    "gate1_total_clean_lines": 1126,
+    "gate1_n_heme_other": 123,
+    "gate1_non_pan_essential_genes_tested": 16071,
+    "gate1_ols_table_rows": 16178,
+    "gate1_ols_verification_max_abs_diff": 7.771561172376096e-16,
+    "gate1_alcl_lines": [
+      {
+        "model_id": "ACH-000226",
+        "cell_line": "SUP-M2",
+        "age": 5.0,
+        "umps_chronos": -1.1793338990652533,
+        "dhodh_chronos": -1.207636131321231,
+        "jak3_chronos": -0.12215905382314911
+      },
+      {
+        "model_id": "ACH-000664",
+        "cell_line": "SU-DHL-1",
+        "age": 10.0,
+        "umps_chronos": -1.773498739878609,
+        "dhodh_chronos": -1.061599455755602,
+        "jak3_chronos": -0.07111423471519776
+      },
+      {
+        "model_id": "ACH-000338",
+        "cell_line": "SR-786",
+        "age": 11.0,
+        "umps_chronos": -0.6920346468257748,
+        "dhodh_chronos": -0.29824381818877554,
+        "jak3_chronos": 0.24718728795309647
+      },
+      {
+        "model_id": "ACH-000233",
+        "cell_line": "DEL",
+        "age": 12.0,
+        "umps_chronos": -1.4788919111139753,
+        "dhodh_chronos": -0.9627292153564169,
+        "jak3_chronos": -0.07509206615209003
+      },
+      {
+        "model_id": "ACH-000773",
+        "cell_line": "Ki-JK",
+        "age": 15.0,
+        "umps_chronos": -1.6230499160010692,
+        "dhodh_chronos": -0.8117483736356005,
+        "jak3_chronos": -0.23356432435743743
+      },
+      {
+        "model_id": "ACH-001111",
+        "cell_line": "L82",
+        "age": 24.0,
+        "umps_chronos": -0.8511020710075525,
+        "dhodh_chronos": -0.651277017883996,
+        "jak3_chronos": -0.29838271004081135
+      },
+      {
+        "model_id": "ACH-000053",
+        "cell_line": "KARPAS-299",
+        "age": 25.0,
+        "umps_chronos": -1.5391591821558295,
+        "dhodh_chronos": -0.5060519806662737,
+        "jak3_chronos": -0.17347816767964436
+      }
+    ],
+    "gate1_genes": {
+      "UMPS": {
+        "n_alcl": 7,
+        "mean_alcl": -1.305295766578295,
+        "median_alcl": -1.4788919111139753,
+        "mean_other": -0.37658893327153176,
+        "mean_heme_other": -0.9333802933555634,
+        "frac_alcl_lt_m05": 1.0,
+        "beta_adj": -0.5285516348927956,
+        "se_hc3": 0.15078218139484575,
+        "t_hc3": -3.505398515947344,
+        "p_adj": 0.000474002363392644,
+        "p_adj_df6": 0.012742443181411045,
+        "q_adj": 0.030349370446546755,
+        "beta_adj_with_heme": -0.3779616748481944,
+        "p_adj_with_heme": 0.010098978435691746,
+        "p_adj_with_heme_df6": 0.04194851706254073,
+        "mwu_p_all_twosided": 4.566534782233111e-06,
+        "mwu_p_heme_twosided": 0.0414239497185017
+      },
+      "DHODH": {
+        "n_alcl": 7,
+        "mean_alcl": -0.7856122846868423,
+        "median_alcl": -0.8117483736356005,
+        "mean_other": -0.34862477221749805,
+        "mean_heme_other": -0.7241910174237294,
+        "frac_alcl_lt_m05": 0.8571428571428571,
+        "beta_adj": -0.1239236357681136,
+        "se_hc3": 0.1409482491407172,
+        "t_hc3": -0.879213729319852,
+        "p_adj": 0.37947449991586074,
+        "p_adj_df6": 0.41310798013540123,
+        "q_adj": 0.8351868923785005,
+        "beta_adj_with_heme": -0.04321027405549352,
+        "p_adj_with_heme": 0.7579961309791038,
+        "p_adj_with_heme_df6": 0.7683576645835499,
+        "mwu_p_all_twosided": 0.0005239242680961372,
+        "mwu_p_heme_twosided": 0.5574074867520636
+      },
+      "CAD": {
+        "n_alcl": 7,
+        "mean_alcl": -1.0359502558002334,
+        "median_alcl": -1.2634621290518,
+        "mean_other": -0.43169280376022984,
+        "mean_heme_other": -0.8051965342594691,
+        "frac_alcl_lt_m05": 0.8571428571428571,
+        "beta_adj": -0.3248554213505922,
+        "se_hc3": 0.15274831860807006,
+        "t_hc3": -2.126736479398663,
+        "p_adj": 0.03366069821733198,
+        "p_adj_df6": 0.0775582176217832,
+        "q_adj": 0.3717945574231894,
+        "beta_adj_with_heme": -0.2290498201034128,
+        "p_adj_with_heme": 0.12860285561410642,
+        "p_adj_with_heme_df6": 0.1791356038491697,
+        "mwu_p_all_twosided": 0.00014912117976537974,
+        "mwu_p_heme_twosided": 0.11355320780528264
+      },
+      "STAT3": {
+        "n_alcl": 7,
+        "mean_alcl": -1.403399947734061,
+        "median_alcl": -1.3749075613006376,
+        "mean_other": -0.21419798962911918,
+        "mean_heme_other": -0.2643737261018608,
+        "frac_alcl_lt_m05": 1.0,
+        "beta_adj": -1.1509838882706258,
+        "se_hc3": 0.32529435542443513,
+        "t_hc3": -3.538284231120007,
+        "p_adj": 0.00041928083793227317,
+        "p_adj_df6": 0.012244293857171785,
+        "q_adj": 0.027554252522480935,
+        "beta_adj_with_heme": -1.1377756510166468,
+        "p_adj_with_heme": 0.000480717051601209,
+        "p_adj_with_heme_df6": 0.012801100541763186,
+        "mwu_p_all_twosided": 5.486303354983281e-13,
+        "mwu_p_heme_twosided": 3.485501902428969e-08
+      },
+      "PTPN2": {
+        "n_alcl": 7,
+        "mean_alcl": -1.1060859291861702,
+        "median_alcl": -1.071724404422282,
+        "mean_other": -0.01128684366847064,
+        "mean_heme_other": -0.024327034997444607,
+        "frac_alcl_lt_m05": 0.8571428571428571,
+        "beta_adj": -1.0887218851712435,
+        "se_hc3": 0.21319535625488376,
+        "t_hc3": -5.1066866759969765,
+        "p_adj": 3.852247467886309e-07,
+        "p_adj_df6": 0.0022068617790485627,
+        "q_adj": 0.0001719707473788924,
+        "beta_adj_with_heme": -1.0842327271061574,
+        "p_adj_with_heme": 4.635252537490545e-07,
+        "p_adj_with_heme_df6": 0.0022861735834430364,
+        "mwu_p_all_twosided": 2.838158994450974e-12,
+        "mwu_p_heme_twosided": 9.485260473204309e-08
+      },
+      "PTPN1": {
+        "n_alcl": 7,
+        "mean_alcl": -0.9496547826679924,
+        "median_alcl": -1.0291916484135624,
+        "mean_other": -0.22241146544611798,
+        "mean_heme_other": -0.07979953063639109,
+        "frac_alcl_lt_m05": 0.7142857142857143,
+        "beta_adj": -0.8335803536449723,
+        "se_hc3": 0.1824562977554715,
+        "t_hc3": -4.5686576122581375,
+        "p_adj": 5.454226612717457e-06,
+        "p_adj_df6": 0.003815881167538388,
+        "q_adj": 0.0015112909636720853,
+        "beta_adj_with_heme": -0.8732464064599025,
+        "p_adj_with_heme": 2.6246345591549057e-06,
+        "p_adj_with_heme_df6": 0.0032492851621335754,
+        "mwu_p_all_twosided": 1.9573065578306175e-07,
+        "mwu_p_heme_twosided": 3.42681066996004e-09
+      },
+      "BATF3": {
+        "n_alcl": 7,
+        "mean_alcl": -0.7923122704405562,
+        "median_alcl": -0.7170563996438156,
+        "mean_other": 0.01648099711753201,
+        "mean_heme_other": -0.04008607319432545,
+        "frac_alcl_lt_m05": 0.5714285714285714,
+        "beta_adj": -0.764373115669558,
+        "se_hc3": 0.20741184860749676,
+        "t_hc3": -3.6852914662365643,
+        "p_adj": 0.0002393996055091672,
+        "p_adj_df6": 0.010265950978044587,
+        "q_adj": 0.019629546225192987,
+        "beta_adj_with_heme": -0.7506602001372497,
+        "p_adj_with_heme": 0.000305803155787479,
+        "p_adj_with_heme_df6": 0.01107438560966925,
+        "mwu_p_all_twosided": 6.155337452271099e-13,
+        "mwu_p_heme_twosided": 2.6613634026313966e-07
+      },
+      "JUNB": {
+        "n_alcl": 7,
+        "mean_alcl": -0.7253479979756932,
+        "median_alcl": -0.7984419140143582,
+        "mean_other": -0.26462576033666196,
+        "mean_heme_other": -0.21563150573029008,
+        "frac_alcl_lt_m05": 0.8571428571428571,
+        "beta_adj": -0.4904436489018182,
+        "se_hc3": 0.11603448592988036,
+        "t_hc3": -4.22670592256679,
+        "p_adj": 2.5649244541471543e-05,
+        "p_adj_df6": 0.0055201897230093095,
+        "q_adj": 0.004432354935763349,
+        "beta_adj_with_heme": -0.5039005276991371,
+        "p_adj_with_heme": 1.775535598992857e-05,
+        "p_adj_with_heme_df6": 0.005036686735956979,
+        "mwu_p_all_twosided": 4.718863807050113e-05,
+        "mwu_p_heme_twosided": 3.595104939166348e-05
+      },
+      "TIMM8A": {
+        "n_alcl": 7,
+        "mean_alcl": -0.6299278833144212,
+        "median_alcl": -0.6059919893724651,
+        "mean_other": -0.2517710815596528,
+        "mean_heme_other": -0.1986642082734055,
+        "frac_alcl_lt_m05": 0.7142857142857143,
+        "beta_adj": -0.44538076678072,
+        "se_hc3": 0.06384665386847786,
+        "t_hc3": -6.975788703010038,
+        "p_adj": 5.19962161028217e-12,
+        "p_adj_df6": 0.00043151666763333003,
+        "q_adj": 2.7854372966280845e-08,
+        "beta_adj_with_heme": -0.4579071637471328,
+        "p_adj_with_heme": 2.112493715339561e-12,
+        "p_adj_with_heme_df6": 0.0003900029215015317,
+        "mwu_p_all_twosided": 0.00015454923771506392,
+        "mwu_p_heme_twosided": 5.2546866274412326e-05
+      },
+      "NDUFA2": {
+        "n_alcl": 7,
+        "mean_alcl": -0.7344903019301675,
+        "median_alcl": -0.76650743915776,
+        "mean_other": -0.4384910870304288,
+        "mean_heme_other": -0.49066382847607803,
+        "frac_alcl_lt_m05": 1.0,
+        "beta_adj": -0.25072836770114515,
+        "se_hc3": 0.06792396581237284,
+        "t_hc3": -3.69130931479671,
+        "p_adj": 0.00023387207505250754,
+        "p_adj_df6": 0.01019288331606358,
+        "q_adj": 0.01938605572173845,
+        "beta_adj_with_heme": -0.23493973537250792,
+        "p_adj_with_heme": 0.000764449842947381,
+        "p_adj_with_heme_df6": 0.014955880886709426,
+        "mwu_p_all_twosided": 0.0010557003500634896,
+        "mwu_p_heme_twosided": 0.00410107512492902
+      },
+      "JAK3": {
+        "n_alcl": 7,
+        "mean_alcl": -0.10380046697360479,
+        "median_alcl": -0.12215905382314911,
+        "mean_other": -0.10593534716775192,
+        "mean_heme_other": -0.09710784717670344,
+        "frac_alcl_lt_m05": 0.0,
+        "beta_adj": -0.0023833590002691474,
+        "se_hc3": 0.0718665201437574,
+        "t_hc3": -0.033163690067386335,
+        "p_adj": 0.9735499781944064,
+        "p_adj_df6": 0.9746197654514426,
+        "q_adj": 0.9966482877737852,
+        "beta_adj_with_heme": -0.0074924875906124885,
+        "p_adj_with_heme": 0.9181370126698369,
+        "p_adj_with_heme_df6": 0.9214684242322028,
+        "mwu_p_all_twosided": 0.5683281950092879,
+        "mwu_p_heme_twosided": 0.2854307809235772
+      }
+    },
+    "gate2_gdsc2_leflunomide": {
+      "n_total": 894,
+      "n_alcl": 4,
+      "n_other": 890,
+      "n_heme_other": 157,
+      "n_lymph_other": 117,
+      "max_conc_uM": 100.0,
+      "pct_all_lines_extrapolated_gt_max_conc": 68.9,
+      "alcl_n_within_max_conc": 4,
+      "alcl_lineage_rank_of_all_subtypes": 1,
+      "n_subtypes_ranked": 55,
+      "alcl_med_ic50_uM": 21.719898197207005,
+      "other_med_ic50_uM": 161.92456769274915,
+      "heme_other_med_ic50_uM": 56.97263130610836,
+      "lymph_other_med_ic50_uM": 56.6446758598022,
+      "alcl_med_Z": -2.1596504999999997,
+      "mwu_p_all_twosided": 2.9544781559026157e-05,
+      "mwu_p_heme_twosided": 0.015334286693358769,
+      "mwu_p_lymph_twosided": 0.016286677158606825,
+      "ols_hc3_full_missingness_adjusted": {
+        "n": 894,
+        "beta": -0.6635957543742705,
+        "fold": 0.5149962013452367,
+        "se": 0.27986304854540517,
+        "t": -2.371144593126264,
+        "p_asymp": 0.017946104669998884,
+        "p_small_cluster_df3": 0.09840205984238448
+      },
+      "ols_hc3_complete_case_sensitivity": {
+        "n": 566,
+        "beta": -0.6578784341842145,
+        "fold": 0.517949032622483,
+        "se": 0.2822317676659907,
+        "t": -2.33098647832864,
+        "p_asymp": 0.02010809469542035,
+        "p_small_cluster_df3": 0.10205599197943281
+      },
+      "non_extrapolated_auc_sensitivity": {
+        "alcl_med_auc": 0.767902,
+        "other_med_auc": 0.890657,
+        "heme_other_med_auc": 0.850301,
+        "lymph_other_med_auc": 0.847282,
+        "mwu_p_all_twosided": 8.495056140494135e-05,
+        "mwu_p_heme_twosided": 0.019878298252354595,
+        "mwu_p_lymph_twosided": 0.026174604874867727,
+        "ols_hc3_full": {
+          "n": 894,
+          "beta": -0.07057359737154356,
+          "se": 0.02600305040320501,
+          "t": -2.714050708560139,
+          "p_asymp": 0.0067757088865122595,
+          "p_small_cluster_df3": 0.07291454579071542
+        },
+        "ols_hc3_complete_case": {
+          "n": 566,
+          "beta": -0.06854462549561224,
+          "se": 0.026664612098553628,
+          "t": -2.5706215129726306,
+          "p_asymp": 0.010408830990070412,
+          "p_small_cluster_df3": 0.08244857436939944
+        },
+        "crispr_auc_correlations": {
+          "DHODH": {
+            "n_all": 558,
+            "r_all": 0.2658972351036822,
+            "p_all": 1.7457427402471315e-10,
+            "n_heme": 69,
+            "r_heme": 0.23125112340857168,
+            "p_heme": 0.055898622606913514
+          },
+          "UMPS": {
+            "n_all": 558,
+            "r_all": 0.2392012962604419,
+            "p_all": 1.058960561933829e-08,
+            "n_heme": 69,
+            "r_heme": 0.25703989358143514,
+            "p_heme": 0.032999308620687555
+          }
+        }
+      },
+      "alcl_lines": [
+        {
+          "cell_line": "SR",
+          "depmap_model_id": "ACH-000338",
+          "depmap_name": "SR-786",
+          "age": 11.0,
+          "ic50_uM": 15.694745895393993,
+          "max_conc_uM": 100.0,
+          "z_score": -2.503185,
+          "auc": 0.723235
+        },
+        {
+          "cell_line": "DEL",
+          "depmap_model_id": "ACH-000233",
+          "depmap_name": "DEL",
+          "age": 12.0,
+          "ic50_uM": 18.469024916659688,
+          "max_conc_uM": 100.0,
+          "z_score": -2.324864,
+          "auc": 0.743085
+        },
+        {
+          "cell_line": "SUP-M2",
+          "depmap_model_id": "ACH-000226",
+          "depmap_name": "SUP-M2",
+          "age": 5.0,
+          "ic50_uM": 24.970771477754322,
+          "max_conc_uM": 100.0,
+          "z_score": -1.994437,
+          "auc": 0.792719
+        },
+        {
+          "cell_line": "SU-DHL-1",
+          "depmap_model_id": "ACH-000664",
+          "depmap_name": "SU-DHL-1",
+          "age": 10.0,
+          "ic50_uM": 42.57418143755597,
+          "max_conc_uM": 100.0,
+          "z_score": -1.409919,
+          "auc": 0.817767
+        }
+      ],
+      "leflunomide_rank_among_all_gdsc2_drugs_in_alcl": 11,
+      "gdsc2_total_drugs_tested_in_alcl": 269,
+      "gdsc2_comparator_drugs_recomputed": {
+        "Crizotinib": {
+          "rank_by_med_Z_of_269": 1,
+          "n_alcl": 4,
+          "n_other": 962,
+          "alcl_med_ic50_uM": 0.15167252416824425,
+          "other_med_ic50_uM": 12.481044341030202,
+          "alcl_med_Z": -2.9627885000000003,
+          "mwu_p_all_twosided": 1.3367510046268629e-08
+        },
+        "Temozolomide": {
+          "rank_by_med_Z_of_269": 2,
+          "n_alcl": 5,
+          "n_other": 960,
+          "alcl_med_ic50_uM": 15.191043336558852,
+          "other_med_ic50_uM": 608.0270092056628,
+          "alcl_med_Z": -2.72449,
+          "mwu_p_all_twosided": 0.00030623232357486404
+        },
+        "5-Fluorouracil": {
+          "rank_by_med_Z_of_269": 10,
+          "n_alcl": 5,
+          "n_other": 963,
+          "alcl_med_ic50_uM": 1.9633829886336396,
+          "other_med_ic50_uM": 77.60726158985855,
+          "alcl_med_Z": -2.163311,
+          "mwu_p_all_twosided": 3.541784925989184e-08
+        },
+        "Leflunomide": {
+          "rank_by_med_Z_of_269": 11,
+          "n_alcl": 4,
+          "n_other": 890,
+          "alcl_med_ic50_uM": 21.719898197207005,
+          "other_med_ic50_uM": 161.92456769274915,
+          "alcl_med_Z": -2.1596504999999997,
+          "mwu_p_all_twosided": 2.9544781559026157e-05
+        }
+      },
+      "gdsc2_top12_alcl_drugs_by_med_Z": [
+        {
+          "rank": 1,
+          "drug": "Crizotinib",
+          "n_alcl": 4,
+          "n_other": 962,
+          "alcl_med_Z": -2.9627885000000003
+        },
+        {
+          "rank": 2,
+          "drug": "Temozolomide",
+          "n_alcl": 5,
+          "n_other": 960,
+          "alcl_med_Z": -2.72449
+        },
+        {
+          "rank": 3,
+          "drug": "IRAK4_4710",
+          "n_alcl": 3,
+          "n_other": 714,
+          "alcl_med_Z": -2.71238
+        },
+        {
+          "rank": 4,
+          "drug": "JAK_8517",
+          "n_alcl": 3,
+          "n_other": 714,
+          "alcl_med_Z": -2.606063
+        },
+        {
+          "rank": 5,
+          "drug": "Talazoparib",
+          "n_alcl": 4,
+          "n_other": 952,
+          "alcl_med_Z": -2.4230634999999996
+        },
+        {
+          "rank": 6,
+          "drug": "Alisertib",
+          "n_alcl": 4,
+          "n_other": 945,
+          "alcl_med_Z": -2.227328
+        },
+        {
+          "rank": 7,
+          "drug": "IAP_5620",
+          "n_alcl": 3,
+          "n_other": 711,
+          "alcl_med_Z": -2.213636
+        },
+        {
+          "rank": 8,
+          "drug": "CPI-637",
+          "n_alcl": 4,
+          "n_other": 737,
+          "alcl_med_Z": -2.2129355
+        },
+        {
+          "rank": 9,
+          "drug": "UNC0638",
+          "n_alcl": 4,
+          "n_other": 728,
+          "alcl_med_Z": -2.18417
+        },
+        {
+          "rank": 10,
+          "drug": "5-Fluorouracil",
+          "n_alcl": 5,
+          "n_other": 963,
+          "alcl_med_Z": -2.163311
+        },
+        {
+          "rank": 11,
+          "drug": "Leflunomide",
+          "n_alcl": 4,
+          "n_other": 890,
+          "alcl_med_Z": -2.1596504999999997
+        },
+        {
+          "rank": 12,
+          "drug": "JAK1_8709",
+          "n_alcl": 3,
+          "n_other": 714,
+          "alcl_med_Z": -2.096957
+        }
+      ]
+    },
+    "gate2_crispr_drug_correlations": {
+      "DHODH": {
+        "n_all": 558,
+        "r_all": 0.3498233334374602,
+        "p_all": 1.6582714871974732e-17,
+        "genomewide_rank_of_17916": 7,
+        "n_heme": 69,
+        "r_heme": 0.32011680404491677,
+        "p_heme": 0.007329978236274803
+      },
+      "UMPS": {
+        "n_all": 558,
+        "r_all": 0.33980691549177017,
+        "p_all": 1.508238428857981e-16,
+        "genomewide_rank_of_17916": 15,
+        "n_heme": 69,
+        "r_heme": 0.3204220000181539,
+        "p_heme": 0.0072710373886739855
+      },
+      "CAD": {
+        "n_all": 558,
+        "r_all": 0.2778330560693602,
+        "p_all": 2.3857726578651817e-11,
+        "genomewide_rank_of_17916": 70,
+        "n_heme": 69,
+        "r_heme": 0.19667741332272456,
+        "p_heme": 0.10528761268488984
+      },
+      "JAK3": {
+        "n_all": 558,
+        "r_all": -0.03920166636752112,
+        "p_all": 0.3553293900181198,
+        "genomewide_rank_of_17916": 12791,
+        "n_heme": 69,
+        "r_heme": 0.3217502988591261,
+        "p_heme": 0.007019324170268834
+      },
+      "AHR": {
+        "n_all": 558,
+        "r_all": -0.020941816570494234,
+        "p_all": 0.6215654568249489,
+        "genomewide_rank_of_17916": 11012,
+        "n_heme": 69,
+        "r_heme": 0.009716285129972458,
+        "p_heme": 0.9368441952254083
+      },
+      "LCK": {
+        "n_all": 558,
+        "r_all": -0.015142754346088558,
+        "p_all": 0.7211510723481358,
+        "genomewide_rank_of_17916": 10408,
+        "n_heme": 69,
+        "r_heme": -0.011359791328793695,
+        "p_heme": 0.926189091083906
+      },
+      "PDGFRB": {
+        "n_all": 558,
+        "r_all": 0.04647350629058091,
+        "p_all": 0.27310997634153117,
+        "genomewide_rank_of_17916": 4404,
+        "n_heme": 69,
+        "r_heme": -0.12936061598952708,
+        "p_heme": 0.2894275904225826
+      },
+      "TYK2": {
+        "n_all": 558,
+        "r_all": 0.07193037459712986,
+        "p_all": 0.08959647449665649,
+        "genomewide_rank_of_17916": 2797,
+        "n_heme": 69,
+        "r_heme": 0.012760910239121459,
+        "p_heme": 0.9171155547040556
+      },
+      "PIM1": {
+        "n_all": 558,
+        "r_all": 0.04449085397303829,
+        "p_all": 0.2941197580110346,
+        "genomewide_rank_of_17916": 4580,
+        "n_heme": 69,
+        "r_heme": 0.02306712434351526,
+        "p_heme": 0.8507712748389116
+      },
+      "PIM2": {
+        "n_all": 558,
+        "r_all": 0.14524334053241578,
+        "p_all": 0.0005784689586801833,
+        "genomewide_rank_of_17916": 761,
+        "n_heme": 69,
+        "r_heme": -0.27613297619819643,
+        "p_heme": 0.02163704951644765
+      },
+      "PIM3": {
+        "n_all": 558,
+        "r_all": 0.10168934962885469,
+        "p_all": 0.016263257904942402,
+        "genomewide_rank_of_17916": 1604,
+        "n_heme": 69,
+        "r_heme": 0.10337579413833153,
+        "p_heme": 0.39795217330921095
+      },
+      "ALK": {
+        "n_all": 558,
+        "r_all": -0.0844464376497832,
+        "p_all": 0.04616460627586665,
+        "genomewide_rank_of_17916": 16016,
+        "n_heme": 69,
+        "r_heme": -0.10989880252655673,
+        "p_heme": 0.36868590004840596
+      },
+      "STAT3": {
+        "n_all": 558,
+        "r_all": 0.07935405926704546,
+        "p_all": 0.0610332011932835,
+        "genomewide_rank_of_17916": 2414,
+        "n_heme": 69,
+        "r_heme": 0.10596251476872068,
+        "p_heme": 0.3861864993787871
+      }
+    },
+    "gate2_top15_genomewide_correlates": [
+      {
+        "rank": 1,
+        "gene": "ATP1B3",
+        "n_clean": 558,
+        "r_clean": 0.41489299983008576,
+        "p_clean": 1.2594391940335014e-24
+      },
+      {
+        "rank": 2,
+        "gene": "PEDS1",
+        "n_clean": 558,
+        "r_clean": 0.3920078325026268,
+        "p_clean": 6.13413258302347e-22
+      },
+      {
+        "rank": 3,
+        "gene": "GCLC",
+        "n_clean": 558,
+        "r_clean": 0.37760532157112825,
+        "p_clean": 2.3692898634207784e-20
+      },
+      {
+        "rank": 4,
+        "gene": "SDHA",
+        "n_clean": 558,
+        "r_clean": 0.36647762160588787,
+        "p_clean": 3.5286332064678494e-19
+      },
+      {
+        "rank": 5,
+        "gene": "COX16",
+        "n_clean": 558,
+        "r_clean": 0.35805894427345963,
+        "p_clean": 2.541796952833858e-18
+      },
+      {
+        "rank": 6,
+        "gene": "MTHFD1",
+        "n_clean": 558,
+        "r_clean": 0.3512987507546238,
+        "p_clean": 1.1898331535450814e-17
+      },
+      {
+        "rank": 7,
+        "gene": "DHODH",
+        "n_clean": 558,
+        "r_clean": 0.3498233334373977,
+        "p_clean": 1.6582714872206556e-17
+      },
+      {
+        "rank": 8,
+        "gene": "SH3GL1",
+        "n_clean": 558,
+        "r_clean": 0.34907874864428323,
+        "p_clean": 1.959404217492844e-17
+      },
+      {
+        "rank": 9,
+        "gene": "COA5",
+        "n_clean": 558,
+        "r_clean": 0.3477512248778587,
+        "p_clean": 2.6354201866096818e-17
+      },
+      {
+        "rank": 10,
+        "gene": "ARHGAP45",
+        "n_clean": 558,
+        "r_clean": 0.3455770242003464,
+        "p_clean": 4.2692873231369786e-17
+      },
+      {
+        "rank": 11,
+        "gene": "GSS",
+        "n_clean": 558,
+        "r_clean": 0.34517052808441656,
+        "p_clean": 4.670290870737814e-17
+      },
+      {
+        "rank": 12,
+        "gene": "CDIN1",
+        "n_clean": 558,
+        "r_clean": 0.343697636484411,
+        "p_clean": 6.458585017700329e-17
+      },
+      {
+        "rank": 13,
+        "gene": "PPCDC",
+        "n_clean": 558,
+        "r_clean": 0.3436121111827392,
+        "p_clean": 6.580968235980364e-17
+      },
+      {
+        "rank": 14,
+        "gene": "SDHB",
+        "n_clean": 558,
+        "r_clean": 0.3400897624558542,
+        "p_clean": 1.4186245064449828e-16
+      },
+      {
+        "rank": 15,
+        "gene": "UMPS",
+        "n_clean": 558,
+        "r_clean": 0.3398069154917217,
+        "p_clean": 1.5082384288739054e-16
+      }
+    ],
+    "gate2_prism20q2_brequinar_alcl": [
+      {
+        "model_id": "ACH-000053",
+        "cell_line": "KARPAS299",
+        "ic50_uM": 0.410701306905777,
+        "ec50_uM": 0.19861932151047784,
+        "auc": 0.7505162509293252,
+        "r2": 0.950572613749122,
+        "lower_limit": 0.3483303198115333,
+        "upper_limit": 1.0763830157942067
+      },
+      {
+        "model_id": "ACH-000664",
+        "cell_line": "SUDHL1",
+        "ic50_uM": 0.2719652789851312,
+        "ec50_uM": 0.20234518277889685,
+        "auc": 0.6337346218958185,
+        "r2": 0.9891079294488668,
+        "lower_limit": -0.25760349750966904,
+        "upper_limit": 1.3610573032859783
+      },
+      {
+        "model_id": "ACH-000338",
+        "cell_line": "SR786",
+        "ic50_uM": 0.6422108580520945,
+        "ec50_uM": 0.2366104994035537,
+        "auc": 0.7798118644422491,
+        "r2": 0.9470393057977337,
+        "lower_limit": 0.3783225958034652,
+        "upper_limit": 1.109905867405817
+      },
+      {
+        "model_id": "ACH-000233",
+        "cell_line": "DEL",
+        "ic50_uM": null,
+        "ec50_uM": 0.6591963867066462,
+        "auc": 0.8837155711240374,
+        "r2": 0.8533938033280242,
+        "lower_limit": 0.5835198785507959,
+        "upper_limit": 1.0031674546142288
+      }
+    ],
+    "mechanistic_upp1_expr": {
+      "n_alcl": 7,
+      "n_lymph_other": 179,
+      "alcl_med_log2tpm": 6.866413481123453,
+      "lymph_other_med_log2tpm": 2.0143552929770703,
+      "fold_change_vs_lymphoid": 38.1,
+      "mwu_p_vs_lymphoid_twosided": 9.117578975854538e-06,
+      "mwu_p_vs_all_twosided": 0.0002451747886210338
+    },
+    "gate3_human_biopsies_GSE14879": {
+      "n_alk_pos": 5,
+      "n_alk_neg": 4,
+      "n_calcl": 7,
+      "n_normal_t": 31,
+      "genes": {
+        "SLC29A1": {
+          "probe": "201802_at",
+          "min_alk_pos": 6.467998421,
+          "q25_alk_pos": 6.482143047,
+          "med_alk_pos": 6.716006511,
+          "q75_alk_pos": 7.084111307,
+          "max_alk_pos": 7.464557215,
+          "med_alk_neg": 6.4512807425,
+          "med_calcl": 6.236927977,
+          "med_normal_t": 6.272915935,
+          "p_vs_normal_t_twosided": 0.006055664034773728,
+          "p_vs_alk_neg_twosided": 0.19047619047619047,
+          "p_vs_calcl_twosided": 0.0025252525252525255
+        },
+        "CTPS1": {
+          "probe": "202613_at",
+          "min_alk_pos": 6.292197601,
+          "q25_alk_pos": 6.649192611,
+          "med_alk_pos": 7.07316973,
+          "q75_alk_pos": 7.192226214,
+          "max_alk_pos": 7.771375854,
+          "med_alk_neg": 7.1578870415,
+          "med_calcl": 6.070590093,
+          "med_normal_t": 5.986065126,
+          "p_vs_normal_t_twosided": 0.007140735081911553,
+          "p_vs_alk_neg_twosided": 0.9047619047619049,
+          "p_vs_calcl_twosided": 0.04797979797979798
+        },
+        "CAD": {
+          "probe": "202715_at",
+          "min_alk_pos": 6.326777463,
+          "q25_alk_pos": 7.809212471,
+          "med_alk_pos": 8.125085458,
+          "q75_alk_pos": 8.351722186,
+          "max_alk_pos": 8.434237129,
+          "med_alk_neg": 6.92048209,
+          "med_calcl": 6.069535388,
+          "med_normal_t": 6.638643241,
+          "p_vs_normal_t_twosided": 0.01606930651048298,
+          "p_vs_alk_neg_twosided": 0.19047619047619047,
+          "p_vs_calcl_twosided": 0.01767676767676768
+        },
+        "UPP1": {
+          "probe": "203234_at",
+          "min_alk_pos": 7.587511691,
+          "q25_alk_pos": 7.870882616,
+          "med_alk_pos": 7.985729561,
+          "q75_alk_pos": 9.628585315,
+          "max_alk_pos": 9.694305433,
+          "med_alk_neg": 6.7655818355,
+          "med_calcl": 5.827003728,
+          "med_normal_t": 6.336350845,
+          "p_vs_normal_t_twosided": 5.3051523639758935e-06,
+          "p_vs_alk_neg_twosided": 0.031746031746031744,
+          "p_vs_calcl_twosided": 0.0025252525252525255
+        },
+        "ALK": {
+          "probe": "208212_s_at",
+          "min_alk_pos": 9.574701724,
+          "q25_alk_pos": 10.38969765,
+          "med_alk_pos": 11.77862053,
+          "q75_alk_pos": 11.98839427,
+          "max_alk_pos": 12.10770991,
+          "med_alk_neg": 6.012219013999999,
+          "med_calcl": 5.899721298,
+          "med_normal_t": 6.149351055,
+          "p_vs_normal_t_twosided": 5.3051523639758935e-06,
+          "p_vs_alk_neg_twosided": 0.015873015873015872,
+          "p_vs_calcl_twosided": 0.0025252525252525255
+        },
+        "STAT3": {
+          "probe": "208991_at",
+          "min_alk_pos": 6.385785456,
+          "q25_alk_pos": 7.026102977,
+          "med_alk_pos": 7.112914291,
+          "q75_alk_pos": 7.849107482,
+          "max_alk_pos": 8.057696356,
+          "med_alk_neg": 6.126021422,
+          "med_calcl": 5.556011753,
+          "med_normal_t": 7.154221503,
+          "p_vs_normal_t_twosided": 0.6895637042695865,
+          "p_vs_alk_neg_twosided": 0.015873015873015872,
+          "p_vs_calcl_twosided": 0.030303030303030304
+        },
+        "DHODH": {
+          "probe": "213632_at",
+          "min_alk_pos": 5.553675566,
+          "q25_alk_pos": 5.977021417,
+          "med_alk_pos": 6.256287811,
+          "q75_alk_pos": 6.348198327,
+          "max_alk_pos": 6.537498882,
+          "med_alk_neg": 5.6814757675,
+          "med_calcl": 5.683051172,
+          "med_normal_t": 5.506564899,
+          "p_vs_normal_t_twosided": 0.0017188693659281895,
+          "p_vs_alk_neg_twosided": 0.4126984126984127,
+          "p_vs_calcl_twosided": 0.07323232323232323
+        },
+        "UMPS": {
+          "probe": "215165_x_at",
+          "min_alk_pos": 7.543196836,
+          "q25_alk_pos": 7.63928368,
+          "med_alk_pos": 7.747109445,
+          "q75_alk_pos": 8.075412982,
+          "max_alk_pos": 8.093566787,
+          "med_alk_neg": 6.89084813,
+          "med_calcl": 6.989006533,
+          "med_normal_t": 7.047877616,
+          "p_vs_normal_t_twosided": 0.004079662167897462,
+          "p_vs_alk_neg_twosided": 0.2857142857142857,
+          "p_vs_calcl_twosided": 0.0025252525252525255
+        },
+        "BATF3": {
+          "probe": "220358_at",
+          "min_alk_pos": 11.68767596,
+          "q25_alk_pos": 12.11288069,
+          "med_alk_pos": 12.27777894,
+          "q75_alk_pos": 12.42170168,
+          "max_alk_pos": 12.53577196,
+          "med_alk_neg": 11.330238765,
+          "med_calcl": 10.89302403,
+          "med_normal_t": 6.037753014,
+          "p_vs_normal_t_twosided": 5.3051523639758935e-06,
+          "p_vs_alk_neg_twosided": 0.19047619047619047,
+          "p_vs_calcl_twosided": 0.030303030303030304
+        }
+      }
+    },
+    "gate3_human_biopsies_GSE19069": {
+      "n_alk_pos": 20,
+      "n_alk_neg": 9,
+      "n_ptcl_nos": 44,
+      "n_aitl": 36,
+      "has_normal_t_controls": false,
+      "genes": {
+        "SLC29A1": {
+          "probe": "201802_at",
+          "min_alk_pos": 4.303922176,
+          "q25_alk_pos": 5.8362869027499995,
+          "med_alk_pos": 7.2025089265,
+          "q75_alk_pos": 8.13161778475,
+          "max_alk_pos": 9.083148956,
+          "med_alk_neg": 7.084235191,
+          "med_ptcl_nos": 7.9701619145,
+          "p_vs_alk_neg_twosided": 0.9436280222029834,
+          "p_vs_ptcl_nos_twosided": 0.05682376820667713
+        },
+        "CTPS1": {
+          "probe": "202613_at",
+          "min_alk_pos": 7.241664886,
+          "q25_alk_pos": 7.92426764975,
+          "med_alk_pos": 9.0769257545,
+          "q75_alk_pos": 10.070279362499999,
+          "max_alk_pos": 11.67538071,
+          "med_alk_neg": 8.87466526,
+          "med_ptcl_nos": 9.9537820815,
+          "p_vs_alk_neg_twosided": 0.4942678594495017,
+          "p_vs_ptcl_nos_twosided": 0.08347775243039697
+        },
+        "CAD": {
+          "probe": "202715_at",
+          "min_alk_pos": 4.649296284,
+          "q25_alk_pos": 7.774689794,
+          "med_alk_pos": 8.942096710000001,
+          "q75_alk_pos": 9.847710133,
+          "max_alk_pos": 10.5876646,
+          "med_alk_neg": 7.802990437,
+          "med_ptcl_nos": 9.8066973685,
+          "p_vs_alk_neg_twosided": 0.6206179464376897,
+          "p_vs_ptcl_nos_twosided": 0.022533569057889193
+        },
+        "UPP1": {
+          "probe": "203234_at",
+          "min_alk_pos": 5.658882141,
+          "q25_alk_pos": 7.4024518727499995,
+          "med_alk_pos": 8.727678776000001,
+          "q75_alk_pos": 9.958467961,
+          "max_alk_pos": 12.11405468,
+          "med_alk_neg": 8.09821701,
+          "med_ptcl_nos": 8.174676418,
+          "p_vs_alk_neg_twosided": 0.2679479306138439,
+          "p_vs_ptcl_nos_twosided": 0.23210998081433343
+        },
+        "ALK": {
+          "probe": "208212_s_at",
+          "min_alk_pos": 6.778866768,
+          "q25_alk_pos": 8.9581182005,
+          "med_alk_pos": 10.688697340000001,
+          "q75_alk_pos": 12.520362375,
+          "max_alk_pos": 14.14842033,
+          "med_alk_neg": 6.71877718,
+          "med_ptcl_nos": 6.3537881375000005,
+          "p_vs_alk_neg_twosided": 8.277242449607132e-05,
+          "p_vs_ptcl_nos_twosided": 5.547225600389366e-09
+        },
+        "STAT3": {
+          "probe": "208991_at",
+          "min_alk_pos": 4.076350212,
+          "q25_alk_pos": 9.96585488375,
+          "med_alk_pos": 11.562409875,
+          "q75_alk_pos": 12.3141860975,
+          "max_alk_pos": 13.16349506,
+          "med_alk_neg": 10.72665787,
+          "med_ptcl_nos": 11.90324068,
+          "p_vs_alk_neg_twosided": 0.3108119818682441,
+          "p_vs_ptcl_nos_twosided": 0.39681567600094114
+        },
+        "DHODH": {
+          "probe": "213632_at",
+          "min_alk_pos": 4.526677132,
+          "q25_alk_pos": 7.122255325749999,
+          "med_alk_pos": 7.4923272135,
+          "q75_alk_pos": 7.80292963975,
+          "max_alk_pos": 8.821077347,
+          "med_alk_neg": 7.215788364,
+          "med_ptcl_nos": 7.470048666,
+          "p_vs_alk_neg_twosided": 0.6542727908086148,
+          "p_vs_ptcl_nos_twosided": 0.6172844248401199
+        },
+        "UMPS": {
+          "probe": "215165_x_at",
+          "min_alk_pos": 5.308386803,
+          "q25_alk_pos": 9.3238098625,
+          "med_alk_pos": 10.039684296499999,
+          "q75_alk_pos": 10.2976143375,
+          "max_alk_pos": 11.26831913,
+          "med_alk_neg": 9.63775444,
+          "med_ptcl_nos": 10.24223709,
+          "p_vs_alk_neg_twosided": 0.5245182802130763,
+          "p_vs_ptcl_nos_twosided": 0.13764345687709237
+        },
+        "BATF3": {
+          "probe": "220358_at",
+          "min_alk_pos": 8.165168762,
+          "q25_alk_pos": 9.48868155475,
+          "med_alk_pos": 11.809204099999999,
+          "q75_alk_pos": 13.657081125,
+          "max_alk_pos": 14.21814919,
+          "med_alk_neg": 10.00261211,
+          "med_ptcl_nos": 9.1837191585,
+          "p_vs_alk_neg_twosided": 0.2679479306138439,
+          "p_vs_ptcl_nos_twosided": 0.004630869801514977
+        }
+      }
+    },
+    "gate3_clinical_pk_and_anda": {
+      "mw_g_mol": 270.21,
+      "measured_total_ss_mg_L": [
+        14.7,
+        144.2
+      ],
+      "measured_total_ss_uM": [
+        54.4,
+        533.7
+      ],
+      "measured_free_ss_ug_L": [
+        31.1,
+        389.7
+      ],
+      "measured_free_ss_nM": [
+        115.1,
+        1442.2
+      ],
+      "chembl_dhodh_best_ki_nM": 30.0,
+      "chembl_dhodh_best_ki_doc_id": "CHEMBL1139229",
+      "chembl_dhodh_ic50_n": 17,
+      "chembl_dhodh_ic50_median_nM": 356.0,
+      "chembl_dhodh_ic50_iqr_nM": [
+        227.0,
+        420.0
+      ],
+      "chembl_dhodh_all_b_n": 20,
+      "chembl_dhodh_all_b_median_nM": 338.0,
+      "chembl_dhodh_all_b_iqr_nM": [
+        198.2,
+        425.0
+      ],
+      "chembl_dhodh_n_docs": 17,
+      "ratio_cssu_over_ki": [
+        3.84,
+        48.07
+      ],
+      "ratio_cssu_over_med_ic50": [
+        0.32,
+        4.05
+      ],
+      "ratio_cssu_over_all_b_median": [
+        0.34,
+        4.27
+      ],
+      "teriflunomide_active_andas": 10,
+      "leflunomide_active_andas": 8
+    }
+  }
+}

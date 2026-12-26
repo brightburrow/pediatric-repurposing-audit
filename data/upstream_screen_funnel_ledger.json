@@ -1,0 +1,47 @@
+{
+  "description": "Audited upstream screen totals prior to compact data/ slice extraction (documented transparently separately from locally recomputed slice stats).",
+  "screens": [
+    {
+      "id": "depmap_prism_monotherapy",
+      "label": "DepMap/PRISM\nMonotherapy\n(6 ped cohorts)",
+      "upstream_scale": "1,126 clean CRISPR lines; 882 PRISM lines x 6,790 compounds",
+      "pre_qc_hits": 24,
+      "after_gate2_offpatent_nonpt": 5,
+      "pass_all_4_gates": 0
+    },
+    {
+      "id": "ncats_mipe_dipg_chordoma",
+      "label": "NCATS MIPE\nDIPG + Chordoma\n(25,678 wells)",
+      "upstream_scale": "9 DIPG assays (20,048 wells, 6 models) + 2 Chordoma assays (5,630 wells, U-CH1/U-CH2); 2,810 unique CIDs",
+      "pre_qc_hits": 10,
+      "after_gate2_offpatent_nonpt": 1,
+      "pass_all_4_gates": 0
+    },
+    {
+      "id": "drugcomb_v15_combos",
+      "label": "DrugComb v1.5\nPediatric Combos\n(36k ped / 740k)",
+      "upstream_scale": "739,964 total 2-drug combo matrices across 288 cell lines (35,965 across 7 pediatric/YA cohorts)",
+      "pre_qc_hits": 222,
+      "after_gate2_offpatent_nonpt": 20,
+      "pass_all_4_gates": 0
+    },
+    {
+      "id": "chembl35_target_first",
+      "label": "ChEMBL 35\nTarget-First\n(15 cohorts, 396g)",
+      "upstream_scale": "396 selective pediatric Gate 1 + published CRISPR genes x 3,475 Phase-4 small molecules (3,096 direct binding rows)",
+      "pre_qc_hits": 68,
+      "after_gate2_offpatent_nonpt": 6,
+      "pass_all_4_gates": 1
+    }
+  ],
+  "dhodh_panel_entry_provenance": {
+    "ped_b_all_gate1_q_adj": 0.0099,
+    "basis": "DHODH passed strict confounding-adjusted Gate 1 BH-FDR in the upstream pediatric B-ALL cohort (q_adj = 0.0099) and published pediatric DHODH screens, entering the 396-gene ChEMBL 35 target panel alongside Gate-1-significant ALK+ ALCL UMPS (q_adj = 0.0303)."
+  },
+  "rejected_failure_mode_counts": {
+    "on_patent_0_andas_in_combo_and_chembl": 125,
+    "unreachable_gt_2x_cmaxu": 14,
+    "prior_clinical_or_preclinical_art": 7,
+    "chembl_unit_or_pains_bug": 2
+  }
+}

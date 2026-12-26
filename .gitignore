@@ -1,0 +1,5 @@
+# Local-only private outreach drafts, verified PI emails, and tracking ledger
+private_outreach/
+__pycache__/
+*.pyc
+.DS_Store
