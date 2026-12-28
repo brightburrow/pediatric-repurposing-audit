@@ -3,3 +3,6 @@ private_outreach/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Local agent skills/runbooks (never commit to public research repo)
+.agents/
